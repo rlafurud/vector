@@ -49,6 +49,17 @@ from datasets import load_dataset
 qa = load_dataset("SNUMPR/VECTOR", split="test")
 ```
 
+Before running the evaluation, check that all required clips exist:
+
+```bash
+hf download SNUMPR/VECTOR clips.txt --repo-type dataset --local-dir .
+while IFS= read -r clip; do
+  [ -f "kinetics-dataset/k700-2020/val/$clip" ] || echo "missing: $clip"
+done < clips.txt
+```
+
+A sample with a missing clip is reported as an error and left out of the results, so the `total` in the summary is then lower than the number of samples in the task file.
+
 ### Model Checkpoints
 
 ```bash
