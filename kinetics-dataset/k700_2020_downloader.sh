@@ -51,4 +51,3 @@ wget -c http://s3.amazonaws.com/kinetics/700_2020/K700_2020_readme.txt -P $root_
 
 # Downloads complete
 echo -e "\nDownloads complete! Now run extractor, k700_2020_extractor.sh"
-# placeholder comment
