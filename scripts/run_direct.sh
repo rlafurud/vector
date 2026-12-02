@@ -187,5 +187,3 @@ echo ""
 echo "============================================"
 echo "Direct Inference Complete"
 echo "============================================"
-
-# placeholder comment
