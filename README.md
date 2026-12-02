@@ -6,7 +6,7 @@ Official implementation of **"What Happens When: Learning Temporal Orders of Eve
 
 <sub><span style="color:gray">\* Equal contribution &nbsp;&nbsp; † Corresponding author</span></sub>
 
-[[Paper]](https://arxiv.org/abs/2512.08979) [[Project Page]](https://dcahn12.github.io/VECTOR)
+[[Paper]](https://arxiv.org/abs/2512.08979) [[Project Page]](https://dcahn12.github.io/VECTOR) [[Dataset]](https://huggingface.co/datasets/SNUMPR/VECTOR)
 
 ### Overview of VECTOR Benchmark
 
@@ -40,6 +40,14 @@ bash k700_2020_extractor.sh
 ```
 
 > **Note:** We synthesize the VECTOR benchmark from Kinetics-700_2020 validation videos. You can find task-specific JSONL files under `kinetics-dataset/kinetics_jsonl/`.
+
+The annotations are also on Hugging Face, together with ready-to-use questions and answers:
+
+```python
+from datasets import load_dataset
+
+qa = load_dataset("SNUMPR/VECTOR", split="test")
+```
 
 ### Model Checkpoints
 
