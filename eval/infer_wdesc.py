@@ -705,5 +705,3 @@ def run_inference(args):
 if __name__ == "__main__":
     args = parse_args()
     run_inference(args)
-
-# placeholder comment
