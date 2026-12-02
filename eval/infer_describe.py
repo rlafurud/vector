@@ -122,22 +122,24 @@ def load_synthesize_video(video_paths, nframes, force_sample=True):
     frame_time = []
     video_time = []
     n_clips = len(video_paths)
+    # Dropping a missing clip would shift later positions and invalidate the answer.
+    missing = [p for p in video_paths if not os.path.exists(p)]
+    if missing:
+        raise FileNotFoundError(f"missing video clips: {missing}")
     if nframes % n_clips == 0:
         frames_per_clip = nframes // n_clips
         for video_path in video_paths:
-            if os.path.exists(video_path):
-                v, ft, vt = load_video(video_path, frames_per_clip, force_sample)
-                videos.append(v)
-                frame_time += ft
-                video_time.append(vt)
+            v, ft, vt = load_video(video_path, frames_per_clip, force_sample)
+            videos.append(v)
+            frame_time += ft
+            video_time.append(vt)
     else:
         frames_list = equally_distribute_number(nframes, n_clips)
         for idx, video_path in enumerate(video_paths):
-            if os.path.exists(video_path):
-                v, ft, vt = load_video(video_path, frames_list[idx], force_sample)
-                videos.append(v)
-                frame_time += ft
-                video_time.append(vt)
+            v, ft, vt = load_video(video_path, frames_list[idx], force_sample)
+            videos.append(v)
+            frame_time += ft
+            video_time.append(vt)
     return videos, frame_time, video_time
 
 
